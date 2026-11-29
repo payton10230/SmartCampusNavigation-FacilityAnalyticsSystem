@@ -29,7 +29,7 @@ int main(int argc, char* argv[]) {
   Tree t;
   FacilityManager fm;
   CampusGraph cg;
-
+  string Bstart, Bend;
   int choice=-1;
   string Dname, Dparent, Dreason;
   string ID, fName, category;
@@ -152,7 +152,6 @@ int main(int argc, char* argv[]) {
       break;
 
     //Find shortest path (BFS)
-      string Bstart, Bend;
     case 8: {
       cout << "Enter Start Building Name: ";
       getline(cin, Bstart);
