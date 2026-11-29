@@ -1,4 +1,5 @@
 #include "CampusGraph.h"
+#include <alorithm>
 
 //lil helper func, cuts spaces, tabs, /r, /n from both ends
 static string trimStr(const string& s){
@@ -22,6 +23,133 @@ bool CampusGraph::equalsIgnore(const string& a, string b){
     }
     return true;
 }
+// Menu options 8 and 17
+void CampusGraph::shortestPathBfs(const string& startName, const string& endName) const {
+    string cleanStart = trimStr(startName);
+    string cleanEnd = trimStr(endName);
+
+    int start = findBuilding(cleanStart);
+    if (start == -1) {
+        cout << "Error: unknown start building '" << cleanStart << "'." << endl;
+        return;
+    }
+
+    int goal = findBuilding(cleanEnd);
+    if (goal == -1) {
+        cout << "Error: unknown destination building '" << cleanEnd << "'." << endl;
+        return;
+    }
+
+    if (start == goal) {
+        cout << "Shortest path: " << names[start] << " (0 hops)" << endl;
+        return;
+    }
+
+    int n = static_cast<int>(names.size());
+    vector<bool> visited(n, false);
+    vector<int> dist(n, -1);
+    vector<int> parent(n, -1);
+    queue<int> q;
+
+    visited[start] = true;
+    dist[start] = 0;
+    q.push(start);
+
+    bool found = false;
+    while (!q.empty()) {
+        int cur = q.front();
+        q.pop();
+
+        if (cur == goal) {
+            found = true;
+            break;
+        }
+
+        for (size_t i = 0; i < adj[cur].size(); i++) {
+            int nb = adj[cur][i];
+            if (!visited[nb]) {
+                visited[nb] = true;
+                dist[nb] = dist[cur] + 1;
+                parent[nb] = cur;
+                q.push(nb);
+            }
+        }
+    }
+
+    if (!found) {
+        cout << "No path found from '" << names[start] << "' to '" << names[goal] << "'." << endl;
+        return;
+    }
+
+    vector<int> path;
+    for (int cur = goal; cur != -1; cur = parent[cur]) {
+        path.push_back(cur);
+    }
+    reverse(path.begin(), path.end());
+
+    cout << "Shortest path (" << dist[goal] << (dist[goal] == 1 ? " hop): " : " hops): ");
+    for (size_t i = 0; i < path.size(); i++) {
+        if (i > 0) cout << " -> ";
+        cout << names[path[i]];
+    }
+    cout << endl;
+}
+
+void CampusGraph::connectivityReport() const {
+    int n = static_cast<int>(names.size());
+    cout << "\n=== Graph Connectivity Report ===" << endl;
+    cout << "Total buildings: " << n << endl;
+    cout << "Total connections: " << edgeCount << endl;
+
+    if (n == 0) {
+        cout << "Status: Empty graph (no buildings loaded)" << endl;
+        cout << "Connected components: 0" << endl;
+        return;
+    }
+
+    vector<bool> visited(n, false);
+    vector<vector<int>> components;
+
+    for (int i = 0; i < n; i++) {
+        if (!visited[i]) {
+            vector<int> comp;
+            queue<int> q;
+
+            visited[i] = true;
+            q.push(i);
+
+            while (!q.empty()) {
+                int cur = q.front();
+                q.pop();
+                comp.push_back(cur);
+
+                for (size_t j = 0; j < adj[cur].size(); j++) {
+                    int nb = adj[cur][j];
+                    if (!visited[nb]) {
+                        visited[nb] = true;
+                        q.push(nb);
+                    }
+                }
+            }
+
+            components.push_back(comp);
+        }
+    }
+
+    cout << "Status: " << (components.size() == 1 ? "Connected" : "Disconnected") << endl;
+    cout << "Connected components: " << components.size() << endl;
+
+    for (size_t c = 0; c < components.size(); c++) {
+        cout << "  Component " << (c + 1) << " (" << components[c].size()
+             << (components[c].size() == 1 ? " building): " : " buildings): ");
+        for (size_t k = 0; k < components[c].size(); k++) {
+            if (k > 0) cout << ", ";
+            cout << names[components[c][k]];
+        }
+        cout << endl;
+    }
+}
+// ^ end of added menu options 8 and 17
 
 //adds building, returns false and sets reason if dupe or empty name
 bool CampusGraph::addBuilding(string& name, string& reason){
