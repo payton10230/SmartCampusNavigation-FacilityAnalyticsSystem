@@ -50,5 +50,9 @@ class CampusGraph {
         void BfsReachable(const string& startName) const;
         //displays graph
         void displayGraph() const;
+        // shortest path between two buidlings
+        void shortestPathBfs(const string& startName, const string& endName) const;
+        // reports connected components
+        void connectivityReport() const;
 };
 #endif //CAMPUSGRAPH_H_
