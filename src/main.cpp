@@ -66,7 +66,7 @@ int main(int argc, char* argv[]) {
 
 
   while (choice != 0) {
-  cout<<"\n1. View all facilities\n2. Search facility by ID\n3. View campus graph\n4. Display graph counts and degrees\n5. Find reachable buildings (BFS)\n6. Add department\n7. Search department\n8. Display department hierarchy\n9. Run preorder traversal\n0. Exit\n\nEnter choice: ";
+  cout<<"\n1. View all facilities\n2. Search facility by ID\n3. Search facility by Name\n4. Search facility by category\n5. View campus graph\n6. Display graph counts and degrees\n7. Find reachable buildings (BFS)\n8. Find shortest path (BFS)\n9. Add department\n10. Search department\n11. Display department hierarchy\n12. Run preorder traversal\n13. Run postorder traversal\n14. Run level-order traversal\n15. Department Statistics\n16. Facility Category Report\n17. Graph Connectivity Report\n0. Exit\n\nEnter choice: ";
   cin>>choice;
   if(!cin) {
     if (cin.eof()) {
@@ -103,18 +103,26 @@ int main(int argc, char* argv[]) {
       }
       break;
 
-    //View Campus Graph
+    //Search facility by name
     case 3:
+      break;
+    
+    //Seach facility by category
+    case 4:
+      break;
+
+    //View Campus Graph
+    case 5:
       cg.displayGraph();
       break;
 
     //Display graph counts and degrees
-    case 4:
+    case 6:
       cg.displayCountAndDegrees();
       break;
 
     //Find Reachable buildings (BFS)
-    case 5:
+    case 7:
       // Bname="";
       cout<<"Enter Building Name: ";
       getline(cin, Bname);
@@ -127,8 +135,12 @@ int main(int argc, char* argv[]) {
       }
       break;
 
+    //Find shortest path (BFS)
+    case 8:
+      break;
+
     //Add department
-    case 6:
+    case 9:
       Dname="";
       cout<<"Enter Name: ";
       getline(cin,Dname);
@@ -166,7 +178,7 @@ int main(int argc, char* argv[]) {
       break;
 
     //Search Department
-    case 7:
+    case 10:
       Dname="";
       cout<<"Enter Name: ";
       getline(cin, Dname);
@@ -179,13 +191,33 @@ int main(int argc, char* argv[]) {
       break;
 
     //Display Department Hierarchy
-    case 8:
+    case 11:
       t.PrintTree();
       break;
     
     //Run preorder traversal
-    case 9:
+    case 12:
       t.PrintPreorder();
+      break;
+
+    //Run postorder traversal
+    case 13:
+      break;
+
+    //Run level-order traversal
+    case 14:
+      break;
+    
+    //Department Statistics
+    case 15:
+      break;
+
+    //Facility Category Report
+    case 16:
+      break;
+
+    //Graph Connectivity Report
+    case 17:
       break;
 
     case 0:
