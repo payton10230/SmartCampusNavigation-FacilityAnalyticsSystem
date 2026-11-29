@@ -152,6 +152,7 @@ int main(int argc, char* argv[]) {
       break;
 
     //Find shortest path (BFS)
+      string Bstart, Bend;
     case 8: {
       cout << "Enter Start Building Name: ";
       getline(cin, Bstart);
@@ -165,6 +166,7 @@ int main(int argc, char* argv[]) {
         cg.shortestPathBfs(Bstart, Bend);
       }
       break;
+    }
     //Add department
     case 9:
       Dname="";
