@@ -64,6 +64,18 @@ void Tree::preorderHelper(const DNode* cur, bool& first) const {
         preorderHelper(cur->children[i], first);
     }
 }
+
+//For PrintPostorder Sequence
+void Tree::postorderHelper(const DNode* cur, bool& first) const {
+    if (cur==nullptr) return;
+    for (size_t i = 0; i<cur->children.size(); i++) {    
+        postorderHelper(cur->children[i], first);
+    }
+    if (!first) cout<< ", ";
+    cout<<cur->name;
+    first = false;
+}
+
 //Destructor for DNode*
 void Tree::desHelper(DNode* cur) {
     if (cur==nullptr) return;
@@ -201,6 +213,17 @@ void Tree::PrintPreorder() const {
     if(!isEmpty()) {
         bool first = true;
         preorderHelper(root, first);
+        cout<<endl;
+    } else {
+        cout<<"The Tree is empty.\n";
+    }
+}
+
+//Prints Postorder version of tree
+void Tree::PrintPostorder() const {
+    if(!isEmpty()) {
+        bool first = true;
+        postorderHelper(root, first);
         cout<<endl;
     } else {
         cout<<"The Tree is empty.\n";

@@ -105,10 +105,12 @@ int main(int argc, char* argv[]) {
 
     //Search facility by name
     case 3:
+      cout<<"Not yet implemented\n";
       break;
     
     //Seach facility by category
     case 4:
+      cout<<"Not yet implemented\n";
       break;
 
     //View Campus Graph
@@ -137,6 +139,7 @@ int main(int argc, char* argv[]) {
 
     //Find shortest path (BFS)
     case 8:
+      cout<<"Not yet implemented\n";
       break;
 
     //Add department
@@ -202,22 +205,27 @@ int main(int argc, char* argv[]) {
 
     //Run postorder traversal
     case 13:
+      t.PrintPostorder();
       break;
 
     //Run level-order traversal
     case 14:
+      cout<<"Not yet implemented\n";
       break;
     
     //Department Statistics
     case 15:
+      cout<<"Not yet implemented\n";
       break;
 
     //Facility Category Report
     case 16:
+      cout<<"Not yet implemented\n";
       break;
 
     //Graph Connectivity Report
     case 17:
+      cout<<"Not yet implemented\n";
       break;
 
     case 0:
