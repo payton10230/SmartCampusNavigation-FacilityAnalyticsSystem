@@ -210,7 +210,7 @@ int main(int argc, char* argv[]) {
 
     //Run level-order traversal
     case 14:
-      cout<<"Not yet implemented\n";
+      t.PrintLevelOrder();
       break;
     
     //Department Statistics

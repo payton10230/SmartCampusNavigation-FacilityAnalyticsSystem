@@ -7,6 +7,8 @@
 #include <cctype>
 #include <algorithm>
 #include <string>
+#include <queue>
+
 
 //For Case-Sensitive Strings to put them to lowercase
 static string toLC(const string& s) {
@@ -224,6 +226,28 @@ void Tree::PrintPostorder() const {
     if(!isEmpty()) {
         bool first = true;
         postorderHelper(root, first);
+        cout<<endl;
+    } else {
+        cout<<"The Tree is empty.\n";
+    }
+}
+
+//Prints Level-Order version of tree
+void Tree::PrintLevelOrder() const {
+    if (!isEmpty()) {
+        bool first = true;
+        queue<DNode*> level;
+        level.push(root);
+        while (!level.empty()) {
+            DNode* a = level.front();
+            level.pop();
+            if (!first) cout<< ", ";
+            cout<<a->name;
+            first = false;
+            for (size_t i = 0; i<a->children.size(); i++) {    
+                level.push(a->children[i]);
+            }
+        }
         cout<<endl;
     } else {
         cout<<"The Tree is empty.\n";
