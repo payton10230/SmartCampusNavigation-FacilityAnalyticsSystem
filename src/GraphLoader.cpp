@@ -1,5 +1,5 @@
 #include "GraphLoader.h"
-
+#include <string>
 #include <fstream>
 #include <iostream>
 #include <vector>
