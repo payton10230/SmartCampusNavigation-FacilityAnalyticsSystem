@@ -152,10 +152,19 @@ int main(int argc, char* argv[]) {
       break;
 
     //Find shortest path (BFS)
-    case 8:
-      cout<<"Not yet implemented\n";
+    case 8: {
+      cout << "Enter Start Building Name: ";
+      getline(cin, Bstart);
+      Bstart = trim(Bstart);
+      cout << "Enter Destination Building Name: ";
+      getline(cin, Bend);
+      Bend = trim(Bend);
+      if (Bstart.empty() || Bend.empty()) {
+        cout << "Start and destination building names cannot be empty.\n";
+      } else {
+        cg.shortestPathBfs(Bstart, Bend);
+      }
       break;
-
     //Add department
     case 9:
       Dname="";
@@ -239,7 +248,7 @@ int main(int argc, char* argv[]) {
 
     //Graph Connectivity Report
     case 17:
-      cout<<"Not yet implemented\n";
+      cg.connectivityReport();
       break;
 
     case 0:
