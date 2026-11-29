@@ -27,9 +27,9 @@ class CampusGraph {
         //creates an empty graph
         CampusGraph();
         //adds building, returns false and sets reason if dupe or empty name
-        bool addBuilding(string& name, string& reason);
+        bool addBuilding(const string& name, string& reason);
         //adds connection, returns false and sets reason if building is unknown or duped
-        bool addConnection(string& a, string& b, string& reason);
+        bool addConnection(const string& a,const string& b, string& reason);
         //returns index of building, -1 if not found
         int findBuilding(const string& name) const;
         //returns name at index
