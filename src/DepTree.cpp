@@ -69,6 +69,7 @@ void Tree::preorderHelper(const DNode* cur, bool& first) const {
 
 //Finds Tree Height for PrintDStats
 int Tree::findHeight(const DNode* cur) const {
+    if (cur == nullptr) return 0;
     int maxH=0;
     for (size_t i = 0; i<cur->children.size(); i++) {
         int a = findHeight(cur->children[i])+1;
