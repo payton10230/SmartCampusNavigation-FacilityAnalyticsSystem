@@ -79,7 +79,7 @@ int main(int argc, char* argv[]) {
     continue;
   }
   cin.ignore(numeric_limits<streamsize>::max(), '\n');
-  if (choice>9||choice<0) {
+  if (choice>17||choice<0) {
     cout<<"Invalid Choice. Try again.\n";
     continue;
   }
