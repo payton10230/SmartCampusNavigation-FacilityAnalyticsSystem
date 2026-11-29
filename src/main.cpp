@@ -234,7 +234,7 @@ int main(int argc, char* argv[]) {
 
     //Facility Category Report
     case 16:
-      cout<<"Not yet implemented\n";
+      fm.generateCategoryReport();
       break;
 
     //Graph Connectivity Report
