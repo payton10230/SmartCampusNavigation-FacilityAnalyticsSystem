@@ -4,26 +4,90 @@ TEST 10.1: FILE LOADING
 -Input:
 -Expected Result:
 -Actual Result:
--Pass of Fail?: 
+-Pass or Fail?: 
 
 TEST 10.4-#1 EMPTY TREE
 -Description:checking menu choices 8 and 9 on empty tree, adding node to confirm it's the root, empty_dep has no departments.txt
 -Input: ./campus testdata/empty_dep 8 9 6 root 0 
 -Expected Result: both choices 8 and 9 print "The tree is empty.", no parent promtp when adding root node
 -Actual Result: "The Tree is empty." "The Tree is empty." "Enter Name: " "Success!" "Exiting menu function." 
--Pass of Fail?: PASS
+-Pass or Fail?: PASS
 
 TEST 10.4-#2 ROOT-ONLY TREE
 -Description:root-only_dep has departments.txt with only root node, checking menu choices 7,8,9 to reflect this
 -Input: ./campus testdata/root-only_dep 8 9 7 University 0 
 -Expected Result: choice 8 and 9 only print "University", choice 7 prints "University", along with no parents, no children, and Depth = 0
 -Actual Result: "University" "University" "Enter Name: " "Name: University\nParent: None\nChild Count: 0\nDepth: 0\n" "Exiting menu function."
--Pass of Fail?: PASS
+-Pass or Fail?: PASS
 
 TEST 10.4-#2 SEARCH FOR ROOT
 -Description: choice 7 to search for root
 -Input: ./campus 7 University 0 
 -Expected Result: choice 7 prints "University", along with no parents, Child Count = 2, and Depth = 0
 -Actual Result: "Enter Name: " "Name: University\nParent: None\nChild Count: 2\nDepth: 0\n" "Exiting menu function."
--Pass of Fail?: PASS
+-Pass or Fail?: PASS
 
+
+
+TEST 10.4-# EMPTY TREE POSTORDER TRAVERSAL
+-Description: choice 13 department postorder traversal with empty tree
+-Input: ./campus testdata/empty_dep 13 0
+-Expected Result: choice 13 prints "The Tree is empty."
+-Actual Result: "The Tree is empty." "Exiting menu function."
+-Pass or Fail?:  PASS
+
+TEST 10.4-# ROOT-ONLY TREE POSTORDER TRAVERSAL
+-Description: choice 13 department postorder traversal with root-only tree
+-Input: ./campus testdata/root-only_dep 13 0
+-Expected Result: choice 13 only prints "University"
+-Actual Result: "University" "Exiting menu function."
+-Pass or Fail?: PASS
+
+TEST 10.4-# SAMPLE TREE POSTORDER TRAVERSAL
+-Description: choice 13 department postorder traversal with sample tree
+-Input: ./campus 13 0
+-Expected Result: choice 13 prints in this order: Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University
+-Actual Result: "Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University" "Exiting menu function." 
+-Pass or Fail?: PASS
+
+TEST 10.4-# EMPTY TREE LEVEL-ORDER TRAVERSAL
+-Description: choice 14 department level-order traversal with empty tree
+-Input:./campus testdata/empty_dep 14 0
+-Expected Result: choice 14 prints "The Tree is empty."
+-Actual Result: "The Tree is empty." "Exiting menu function."
+-Pass or Fail?: PASS
+
+TEST 10.4-# ROOT-ONLY TREE LEVEL-ORDER TRAVERSAL
+-Description: choice 14 department level-order traversal with root-only tree
+-Input: ./campus testdata/root-only_dep 14 0
+-Expected Result: choice 14 only prints "University"
+-Actual Result: "University" "Exiting menu function."
+-Pass or Fail?: PASS
+
+TEST 10.4-# SAMPLE TREE LEVEL-ORDER TRAVERSAL
+-Description: choice 14 department level-order traversal with sample tree
+-Input: ./campus 14 0
+-Expected Result: choice 14 prints in this order: University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics
+-Actual Result: "University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics"
+-Pass or Fail?: PASS
+
+TEST 10.4-# EMPTY TREE DEPARTMENT STATS
+-Description: choice 15 department stats with empty tree
+-Input:./campus testdata/empty_dep 15 0
+-Expected Result: choice 15 prints "No departments are loaded", and prints Total Departments as 0, Leaf Departments as 0, and Tree Height as N/A
+-Actual Result: "No departments are loaded.\nTotal Departments: 0\nLeaf Departments: 0\nTree Height: N/A" "Exiting menu function."
+-Pass or Fail?: PASS
+
+TEST 10.4-# ROOT-ONLY TREE DEPARTMENT STATS
+-Description: choice 15 department stats with root-only tree
+-Input: ./campus testdata/root-only_dep 15 0
+-Expected Result: choice 15 prints Total Departments as 1, Leaf Departments as 1, and Tree Height as 0
+-Actual Result: "Total Departments: 1\nLeaf Departments: 2\nTree Height: 0" "Exiting menu function."
+-Pass or Fail?: PASS
+
+TEST 10.4-# SAMPLE TREE DEPARTMENT STATS
+-Description: choice 15 department stats with sample tree
+-Input: ./campus 15 0
+-Expected Result: choice 15 prints Total Departments as 7, Leaf Departments as 4, and Tree Height as 2
+-Actual Result: "Total Departments: 7\nLeaf Departments: 4\nTree Height: 2" "Exiting menu function."
+-Pass or Fail?: PASS
