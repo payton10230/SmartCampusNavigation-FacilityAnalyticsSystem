@@ -1,5 +1,5 @@
 #include "CampusGraph.h"
-#include <alorithm>
+#include <algorithm>
 
 //lil helper func, cuts spaces, tabs, /r, /n from both ends
 static string trimStr(const string& s){
@@ -152,7 +152,7 @@ void CampusGraph::connectivityReport() const {
 // ^ end of added menu options 8 and 17
 
 //adds building, returns false and sets reason if dupe or empty name
-bool CampusGraph::addBuilding(string& name, string& reason){
+bool CampusGraph::addBuilding(const string& name, string& reason){
     string clean = trimStr(name);
     if(clean.empty()){
         reason = "empty building name";
@@ -167,7 +167,7 @@ bool CampusGraph::addBuilding(string& name, string& reason){
     return true;
 }
 //adds connection, returns false and sets reason if building is unknown or duped
-bool CampusGraph::addConnection(string& a, string& b, string& reason){
+bool CampusGraph::addConnection(const string& a, const string& b, string& reason){
     int ia = findBuilding(a);
     int ib = findBuilding(b);
 
