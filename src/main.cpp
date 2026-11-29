@@ -32,7 +32,7 @@ int main(int argc, char* argv[]) {
 
   int choice=-1;
   string Dname, Dparent, Dreason;
-  string ID;
+  string ID, fName, category;
   string Bname;
 
   //Loading From Files
@@ -105,12 +105,26 @@ int main(int argc, char* argv[]) {
 
     //Search facility by name
     case 3:
-      cout<<"Not yet implemented\n";
+      cout<<"Enter Facility Name: ";
+      getline(cin, fName);
+      fName=trim(fName);
+      if (!fName.empty()) {
+        fm.searchByName(fName);
+      } else {
+        cout<<"Error: Name cannot be empty.\n";
+      }
       break;
     
     //Seach facility by category
     case 4:
-      cout<<"Not yet implemented\n";
+      cout<<"Enter Facility Category: ";
+      getline(cin, category);
+      category=trim(category);
+      if (!category.empty()) {
+        fm.searchByCategory(category);
+      } else {
+        cout<<"Error: Category cannot be empty.\n";
+      }
       break;
 
     //View Campus Graph
