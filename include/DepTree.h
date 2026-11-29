@@ -34,6 +34,10 @@ class Tree {
         void preorderHelper(const DNode* cur, bool& first) const;
         //For PrintPostorder Sequence
         void postorderHelper(const DNode* cur, bool& first) const;
+        //Finds Tree Height for PrintDStats
+        int findHeight(const DNode* cur) const;
+        //Finds Leaf Count for PrintDStats
+        int findLeafCount(const DNode* cur) const;
         //Destructor for DNode*
         void desHelper(DNode* cur);
 
@@ -62,6 +66,9 @@ class Tree {
         void PrintLevelOrder() const;
         //Search and Display Method for tree
         bool searchDep(const string& n) const;
+        //Prints Department Statics
+        void PrintDStats() const;
+
 
 };
 

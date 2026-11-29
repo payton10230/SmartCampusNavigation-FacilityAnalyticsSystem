@@ -215,7 +215,7 @@ int main(int argc, char* argv[]) {
     
     //Department Statistics
     case 15:
-      cout<<"Not yet implemented\n";
+      t.PrintDStats();
       break;
 
     //Facility Category Report

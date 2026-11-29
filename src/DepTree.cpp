@@ -67,6 +67,26 @@ void Tree::preorderHelper(const DNode* cur, bool& first) const {
     }
 }
 
+//Finds Tree Height for PrintDStats
+int Tree::findHeight(const DNode* cur) const {
+    int maxH=0;
+    for (size_t i = 0; i<cur->children.size(); i++) {
+        int a = findHeight(cur->children[i])+1;
+        if (a>maxH) maxH = a;
+    }
+    return maxH;
+}
+
+//Finds Leaf Count for PrintDStats
+int Tree::findLeafCount(const DNode* cur) const {
+    if (cur->children.empty()) return 1;
+    int LC=0;
+    for (size_t i = 0; i<cur->children.size(); i++) {
+        LC=LC+findLeafCount(cur->children[i]);
+    }
+    return LC;
+}
+
 //For PrintPostorder Sequence
 void Tree::postorderHelper(const DNode* cur, bool& first) const {
     if (cur==nullptr) return;
@@ -77,6 +97,8 @@ void Tree::postorderHelper(const DNode* cur, bool& first) const {
     cout<<cur->name;
     first = false;
 }
+
+
 
 //Destructor for DNode*
 void Tree::desHelper(DNode* cur) {
@@ -279,4 +301,14 @@ bool Tree::searchDep(const string& n) const {
     }
 }
 
+//Prints Department Statics
+void Tree::PrintDStats() const {
+    if (!isEmpty()) {
+        cout<<"Total Departments: "<<numDep<<endl;
+        cout<<"Leaf Departments: "<<findLeafCount(root)<<endl;
+        cout<<"Tree Height: "<<findHeight(root)<<endl;
+    } else {
+        cout<<"No departments are loaded.\nTotal Departments: 0\nLeaf Departments: 0\nTree Height: N/A\n";
+    }
+}
 
