@@ -1,20 +1,24 @@
-# SmartCampusNavigation-FacilityAnalyticsSystem
+SmartCampusNavigation-FacilityAnalyticsSystem
 
-Milestone 1:
-1) ZIP archive containing source and header files, all four input files, README.txt, CONTRIBUTIONS.txt, design_document.txt, test_results.txt, and .gitignore.
-2) GitHub repository containing the same required files as the ZIP archive, with commits from all three members.
-3) txt with purpose, build and run instructions, and directory layout.
-4) Concise design_document.txt describing the custom hash function, collision strategy, graph representation, and main classes and modules.
-5) txt with the [M1] tests from Section 10 and their results.
-6) Working demonstration of all Milestone 1 features.
+This program reads a list of departments, facilities, buildings, connections to let the user read, search, and organize them through the main menu, also allowing report of given lists.
+The program has a custom hash table for managing facilities, a graph for the buildings and connections, and a tree for the department and it's hierarchy.
 
-The project divides naturally into three parts. A suggested split is shown below; shared work (file-loading utilities, menu, tests, documentation) belongs to everyone.
+Module Overview:
+Facility.h: the record (ID, name, building, category)
+HashTable.h: custom hash table
+FacilityManager.h: loads facilities.txt, ID lookup through hash table, name and category search, and category report
+CampusGraph.h/.cpp: graph, display methods, BFS reachability, shortest path, and connectivity report
+GraphLoader.h/.cpp: loads buildings.txt and connections.txt
+GraphAlgorithims.h/.cpp: functions for computing BFS functions over graphs
+DepTree.h/.cpp: department tree, including its loader, traversals, search, and statistics
+main.cpp: loads the four files in order and runs the menu
 
--Member A (Eddie Sanchez): facility records, custom hash table, ID search, name and category search, category report.
+HASH FUNCTION:
 
--Member B (Austin Feste): campus graph, BFS reachability, shortest path, connectivity report.
+COLLISION STRATEGY:
 
--Member C (Payton Dencklau): department tree, traversals, department statistics.
+GRAPH REPRESENTATION:
+
 
 Directory:
 /data/
@@ -58,4 +62,5 @@ g++ -std=c++11 -Wall -Wextra -Iinclude src/main.cpp src/DepTree.cpp src/CampusGr
 
 Run command:
 ./campus (default)
-./campus testdata/... (usign named data directory testdata/)
+./campus testdata/... (using named data directory testdata/)
+

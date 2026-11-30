@@ -8,4 +8,8 @@ Capacity: default size of 11
 
 Graph Representation (and Justification): Used an adjacency list, Justification is to
 
-Main Classes: The classes that are included in main are as follows: Facility, HashTable, FacilityManager, CampusGraph, GraphLoader, and DepTree(Dnode struct and Tree class). As of M1 there is only one a trim function, which takes away unnecessary whitespace. I implemented it to make it as hard as possible to have issues when accessing the menu in regards of input of any kind.
+Tree Design: The tree is just a vector for the children and a parent pointer. Recursion is used for the traversals and search/display functions, and a destructor for the allocatred memory from the pointers.
+
+Main Classes: The classes that are included in main are as follows: Facility, HashTable, FacilityManager, CampusGraph, GraphLoader, and DepTree(Dnode struct and Tree class). As of the FINAL there is a trim function, which takes away unnecessary whitespace. I implemented it to make it as hard as possible to have issues when accessing the menu in regards of input of any kind.
+
+Department Statistics Report: If the department isn't empty, total departments is numDep, and the Leaf counts and Department Height numbers come from a helper function findLeafCount in DepTree.h/.cpp
