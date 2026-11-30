@@ -46,4 +46,9 @@ Facility.h, FacilityManager.h, and HashTable.h -- Eddie Sanchez
                 getCapacity - gets capacity for status report
                 getEntries - gets entries for status report
                 getCollisions -  gets collisions for status report
-Payton Dencklau -- Node Struct for Tree, and Tree header/class functionality. Also Menu choice 1-10 in main.cpp and functionality within main.cpp, debugging throughout all files, testing (documented) and Main classes in design_document.txt
+Payton Dencklau -- Node Struct for Tree, and Tree header/class functionality including tree traversals. Also Menu choice 0-7 and 9-16 in main.cpp and functionality within main.cpp, debugging throughout all files, testing (documented) and Main classes in design_document.txt
+
+Reflections:
+Payton Dencklau - My part was over all syntax within DepTree.h/cpp and the majority of main.cpp.
+One of the bugs I recall fixing was over the main.cpp menu choice input, where the input could be any string or number, so I made it only take number menu inputs and only inputs form 0 through 17.
+I did this by using cin.eof() and cin.ignore(numeric_limits<streamsize>::max(), '\n'); to remove everything up to the newline, to clear the input and make sure that the input almost always works.
